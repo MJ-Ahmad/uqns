@@ -1,15 +1,24 @@
 {
-  "name": "MJ Ahmad",
-  "short_name": "MJ",
-  "description": "প্রযুক্তি দিয়ে বাংলাদেশের জন্য কাঠামোবদ্ধ, স্বচ্ছ ও জনকল্যাণমুখী সিস্টেম।",
-  "lang": "bn",
-  "start_url": "./",
-  "scope": "./",
+  "name": "UQNS · Universal Qur'an Navigation System",
+  "short_name": "UQNS",
+  "description": "A digital entrance into the Qur'an: read, navigate, search and study in Arabic, English and Bangla.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#050505",
-  "theme_color": "#050505",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "books", "reference"],
   "icons": [
-    { "src": "assets/branding/logos/app-icons/android-icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/branding/logos/app-icons/android-icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Read the Qur'an", "short_name": "Read", "url": "/quran-reader/", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mushaf pages", "short_name": "Mushaf", "url": "/mushaf.html", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
