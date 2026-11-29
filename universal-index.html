@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Navigate the Quran by surah, ayah, juz, hizb, ruku, manzil, sajdah and page.">
+  <meta name="theme-color" content="#101510">
+  <title>Universal Quran Index · UQNS</title>
+  <link rel="icon" href="assets/logo/logo-color.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .uq-index{max-width:1100px;margin:0 auto;padding:clamp(20px,5vw,56px) 18px 40px}.uq-index-hero{padding:28px 0 22px}.uq-index-hero h1{font-size:clamp(2rem,6vw,3.8rem);margin:.2em 0}.uq-index-hero p{max-width:720px;color:var(--muted,#aaa);line-height:1.7}.uq-index-search{display:flex;gap:10px;max-width:680px;margin:22px 0}.uq-index-search input{flex:1;min-width:0}.uq-index-tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 16px}.uq-index-tabs button{white-space:nowrap}.uq-index-tabs [aria-pressed=true]{background:var(--accent,#d9b45a);color:#111}.uq-index-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.uq-index-card{display:flex;align-items:center;gap:12px;min-height:78px;padding:14px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:14px;background:var(--surface,rgba(255,255,255,.03));color:inherit;text-decoration:none}.uq-index-card:hover{border-color:var(--accent,#d9b45a);transform:translateY(-1px)}.uq-index-num{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent-soft,rgba(217,180,90,.16));color:var(--accent,#d9b45a);font-weight:700}.uq-index-card strong,.uq-index-card small{display:block}.uq-index-card small{margin-top:4px;color:var(--muted,#aaa)}.uq-index-status{min-height:1.5em;color:var(--muted,#aaa)}
+  </style>
+</head>
+<body data-title-key="index.title" data-desc-key="index.description">
+  <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="UQNS"><img src="assets/logo/logo-color.png" alt="" width="40" height="40"><span class="brand-name">UQNS</span></a><nav class="primary-nav" aria-label="Primary"><a href="quran-reader/" data-i18n="nav.read"></a><a href="mushaf.html" data-i18n="nav.mushaf"></a><a href="universal-index.html" aria-current="page">Universal Index</a><a href="index.html#search" data-i18n="nav.discover"></a></nav><div class="lang-toggle" role="group" data-i18n-attr="aria-label:lang.label"><button type="button" data-lang="en">EN</button><button type="button" data-lang="bn">BN</button><button type="button" data-lang="ar">AR</button></div></div></header>
+  <main class="uq-index" id="top">
+    <section class="uq-index-hero"><p class="eyebrow">UQNS · NAVIGATION</p><h1 data-i18n="index.heading">Universal Quran Index</h1><p data-i18n="index.intro">Choose a Quran structure to navigate. Surah, ayah, juz, hizb, ruku, manzil, sajdah and page links lead into the existing Reader or Mushaf, without duplicating Quran text.</p><form class="uq-index-search" id="indexSearch" role="search"><input id="indexQuery" type="search" autocomplete="off" placeholder="Search surah name or number" aria-label="Search the Quran index"><button class="btn btn-primary" type="submit" data-i18n="search.button">Search</button></form></section>
+    <div class="uq-index-tabs" id="indexTabs" role="group" aria-label="Index category"><button type="button" data-kind="surah" aria-pressed="true">Surah</button><button type="button" data-kind="juz" aria-pressed="false">Juz</button><button type="button" data-kind="hizb" aria-pressed="false">Hizb</button><button type="button" data-kind="ruku" aria-pressed="false">Ruku</button><button type="button" data-kind="manzil" aria-pressed="false">Manzil</button><button type="button" data-kind="sajdah" aria-pressed="false">Sajdah</button><button type="button" data-kind="page" aria-pressed="false">Page</button></div>
+    <p class="uq-index-status" id="indexStatus" role="status" aria-live="polite"></p><section class="uq-index-results" id="indexResults" aria-label="Quran index results"></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><img src="assets/logo/logo-color.png" alt="" width="36" height="36"><div><p class="footer-name">Universal Quran Index · UQNS</p><p class="footer-rights" data-i18n="footer.rights"></p></div></div></footer>
+  <script src="data/quran-data.js"></script><script src="assets/js/i18n.js"></script><script src="assets/js/app.js"></script><script src="assets/js/universal-index.js"></script>
+</body>
+</html>
