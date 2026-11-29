@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "UQNS Navigation Manifest",
+  "entities": {
+    "surah": { "count": 114, "mode": "s" },
+    "juz": { "count": 30, "mode": "j" },
+    "hizb": { "count": 60, "mode": "h" },
+    "rub": { "count": 240 },
+    "page": { "count": 604, "mode": "p" },
+    "manzil": { "count": 7 },
+    "ayah": { "count": 6236 }
+  },
+  "sources": {
+    "metadata": "data/quran-metadata/quran-data.js",
+    "readerText": "data/quran-text/",
+    "translations": "data/quran-translations/",
+    "mushafLayouts": "quran-reader/assets/db/"
+  },
+  "routes": {
+    "surah": "reader.html#s{unit}",
+    "surahAyah": "reader.html#s{surah}-{ayah}",
+    "juz": "reader.html#j{unit}",
+    "hizb": "reader.html#h{unit}",
+    "pageReader": "reader.html#p{unit}",
+    "mushafPage": "mushaf.html?page={unit}",
+    "quranReaderPage": "quran-reader/#/{unit}"
+  },
+  "layouts": [
+    { "id": "1441H", "name": "Madina 1441H", "manifest": "quran-reader/assets/db/Madina-1441H/manifest.json", "pages": 604 },
+    { "id": "1405H", "name": "Madina 1405H", "manifest": "quran-reader/assets/db/Madina-1405H/manifest.json", "pages": 604 },
+    { "id": "IndoPak", "name": "IndoPak 15 lines", "manifest": "quran-reader/assets/db/IndoPak-15/manifest.json", "pages": 604 }
+  ]
+}
