@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate UQNS navigation manifests and report canonical entity counts."""
+"""Validate UQNS navigation metadata and configured Mushaf layouts."""
 
 from __future__ import annotations
 
@@ -9,7 +9,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data" / "navigation-manifest.json"
-LAYOUT_ROOT = ROOT / "quran-reader" / "assets" / "db"
 
 
 def fail(message: str) -> None:
@@ -21,11 +20,13 @@ def main() -> int:
     if not MANIFEST.exists():
         fail(f"missing {MANIFEST.relative_to(ROOT)}")
 
-    with MANIFEST.open("r", encoding="utf-8") as handle:
-        manifest = json.load(handle)
+    try:
+        with MANIFEST.open("r", encoding="utf-8") as handle:
+            manifest = json.load(handle)
+    except (OSError, json.JSONDecodeError) as error:
+        fail(f"cannot read navigation manifest: {error}")
 
-    entities = manifest.get("entities", {})
-    expected = {
+    expected_entities = {
         "surah": 114,
         "juz": 30,
         "hizb": 60,
@@ -34,27 +35,41 @@ def main() -> int:
         "manzil": 7,
         "ayah": 6236,
     }
-
-    for name, count in expected.items():
+    entities = manifest.get("entities", {})
+    for name, expected in expected_entities.items():
         actual = entities.get(name, {}).get("count")
-        if actual != count:
-            fail(f"{name}: expected {count}, got {actual}")
+        if actual != expected:
+            fail(f"{name}: expected {expected}, got {actual}")
 
-    for layout in manifest.get("layouts", []):
-        relative = layout["manifest"]
+    layouts = manifest.get("layouts", [])
+    if not layouts:
+        fail("no Mushaf layouts configured")
+
+    for layout in layouts:
+        relative = layout.get("manifest")
+        expected_pages = layout.get("pages")
+        if not relative or not isinstance(expected_pages, int):
+            fail(f"invalid layout entry: {layout!r}")
+
         path = ROOT / relative
-        if not path.exists():
+        if not path.is_file():
             fail(f"missing layout manifest: {relative}")
 
-        with path.open("r", encoding="utf-8") as handle:
-            data = json.load(handle)
+        try:
+            with path.open("r", encoding="utf-8") as handle:
+                data = json.load(handle)
+        except (OSError, json.JSONDecodeError) as error:
+            fail(f"cannot read {relative}: {error}")
 
-        pages = data.get("n_pages")
-        if pages != 604:
-            fail(f"{layout['id']}: expected 604 pages, got {pages}")
+        actual_pages = data.get("n_pages")
+        if actual_pages != expected_pages:
+            fail(f"{layout.get('id')}: manifest declares {expected_pages} pages, dataset has {actual_pages}")
+        if data.get("layout") != layout.get("id"):
+            fail(f"{relative}: layout id does not match {layout.get('id')}")
 
     print("UQNS navigation manifest: OK")
-    print("Surahs: 114 | Juz: 30 | Hizb: 60 | Rub: 240 | Pages: 604 | Ayahs: 6236")
+    print("Surahs: 114 | Juz: 30 | Hizb: 60 | Rub: 240 | Madinah pages: 604 | Ayahs: 6236")
+    print("Layouts: " + ", ".join(f"{item['id']} ({item['pages']} pages)" for item in layouts))
     return 0
 
 
