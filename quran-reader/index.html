@@ -13,47 +13,14 @@
 <body>
   <header class="reader-header">
     <a class="reader-brand" href="../index.html"><span class="brand-mark" aria-hidden="true">۞</span><span><strong>Quran Reader</strong><small>UQNS · Madina Mushaf</small></span></a>
-    <nav class="reader-header-links" aria-label="Reader sections">
-      <a href="../universal-index.html">Universal Index</a>
-      <a href="../reader.html#s1">Text, translation &amp; ayah</a>
-      <a href="../mushaf.html">Recitation &amp; audio</a>
-    </nav>
-    <div class="reader-header-actions">
-      <label class="layout-control"><span>Script</span><select id="layout" aria-label="Choose Mushaf script"><option value="1441H">Madina 1441H</option><option value="1405H">Madina 1405H</option><option value="IndoPak">IndoPak 15 lines</option></select></label>
-      <button class="reader-index-button" type="button" id="toggle-index" aria-controls="index" aria-expanded="false"><span aria-hidden="true">☷</span><span>Surah index</span></button>
-    </div>
+    <nav class="reader-header-links" aria-label="Reader sections"><a href="../universal-index.html">Universal Index</a><a href="../reader.html#s1">Text, translation &amp; ayah</a><a href="../mushaf.html">Recitation &amp; audio</a></nav>
+    <div class="reader-header-actions"><label class="layout-control"><span>Script</span><select id="layout" aria-label="Choose Mushaf script"><option value="1441H">Madina 1441H</option><option value="1405H">Madina 1405H</option><option value="IndoPak">IndoPak 15 lines</option></select></label><button class="reader-index-button" type="button" id="toggle-index" aria-controls="index" aria-expanded="false"><span aria-hidden="true">☷</span><span>Surah index</span></button></div>
   </header>
-
-  <main class="reader-main" id="main">
-    <div class="reader-stage">
-      <div id="spread" aria-label="Quran pages">
-        <div class="page-slot right"><quran-madina-html id="page-right" actions="none"></quran-madina-html><div class="folio" id="folio-right"></div></div>
-        <div class="page-slot left"><quran-madina-html id="page-left" actions="none"></quran-madina-html><div class="folio" id="folio-left"></div></div>
-      </div>
-      <p class="reader-status" id="status" role="status" aria-live="polite">Loading Quran pages…</p>
-      <div id="ref" aria-hidden="true"><quran-madina-html id="page-ref" page="3" headless="true" actions="none"></quran-madina-html></div>
-    </div>
-
-    <aside class="reader-index" id="index" aria-label="Universal Quran index">
-      <div class="index-heading"><div><p class="eyebrow">UQNS NAVIGATION</p><h2>Quran Index</h2></div><button type="button" class="icon-button" id="close-index" aria-label="Close index">×</button></div>
-      <div class="index-search"><input id="filter" type="search" placeholder="Search name or number" aria-label="Search index"></div>
-      <div class="index-tabs" id="index-tabs" role="tablist" aria-label="Browse Quran by"><button type="button" role="tab" data-kind="surah" aria-selected="true">Surah</button><button type="button" role="tab" data-kind="juz" aria-selected="false">Juz</button><button type="button" role="tab" data-kind="hizb" aria-selected="false">Hizb</button><button type="button" role="tab" data-kind="ruku" aria-selected="false">Ruku</button><button type="button" role="tab" data-kind="sajdah" aria-selected="false">Sajdah</button><button type="button" role="tab" data-kind="manzil" aria-selected="false">Manzil</button><button type="button" role="tab" data-kind="page" aria-selected="false">Page</button><button type="button" role="tab" data-kind="ayah" aria-selected="false">Ayah</button></div>
-      <p class="index-count" id="index-count" role="status" aria-live="polite"></p>
-      <div class="index-list" id="suras"></div>
-    </aside>
-    <button class="index-scrim" type="button" id="index-scrim" aria-label="Close index" tabindex="-1"></button>
+  <main class="reader-main" id="main"><div class="reader-stage"><div id="spread" aria-label="Quran pages"><div class="page-slot right"><quran-madina-html id="page-right" actions="none"></quran-madina-html><div class="folio" id="folio-right"></div></div><div class="page-slot left"><quran-madina-html id="page-left" actions="none"></quran-madina-html><div class="folio" id="folio-left"></div></div></div><p class="reader-status" id="status" role="status" aria-live="polite">Loading Quran pages…</p><div id="ref" aria-hidden="true"><quran-madina-html id="page-ref" page="3" headless="true" actions="none"></quran-madina-html></div></div>
+    <aside class="reader-index" id="index" aria-label="Universal Quran index"><div class="index-heading"><div><p class="eyebrow">UQNS NAVIGATION</p><h2>Quran Index</h2></div><button type="button" class="icon-button" id="close-index" aria-label="Close index">×</button></div><div class="index-search"><input id="filter" type="search" placeholder="Search name or number" aria-label="Search index"></div><div class="index-tabs" id="index-tabs" role="tablist" aria-label="Browse Quran by"><button type="button" role="tab" data-kind="surah" aria-selected="true">Surah</button><button type="button" role="tab" data-kind="juz" aria-selected="false">Juz</button><button type="button" role="tab" data-kind="hizb" aria-selected="false">Hizb</button><button type="button" role="tab" data-kind="ruku" aria-selected="false">Ruku</button><button type="button" role="tab" data-kind="sajdah" aria-selected="false">Sajdah</button><button type="button" role="tab" data-kind="manzil" aria-selected="false">Manzil</button><button type="button" role="tab" data-kind="page" aria-selected="false">Page</button><button type="button" role="tab" data-kind="ayah" aria-selected="false">Ayah</button></div><p class="index-count" id="index-count" role="status" aria-live="polite"></p><div class="index-list" id="suras"></div></aside><button class="index-scrim" type="button" id="index-scrim" aria-label="Close index" tabindex="-1"></button>
   </main>
-
-  <footer class="reader-controls" aria-label="Page controls">
-    <button class="page-step" id="prev" type="button" aria-label="Previous page"><span aria-hidden="true">‹</span><span class="step-label">Previous</span></button>
-    <div class="page-control-main"><span class="page-location" id="where" aria-live="polite">Page 1</span><input id="slider" type="range" min="1" max="604" value="1" aria-label="Navigate pages"><form id="page-form"><label class="sr-only" for="pageno">Go to page</label><input class="pageno" id="pageno" type="number" min="1" max="604" value="1"><button type="submit">Go</button></form></div>
-    <button class="page-step" id="next" type="button" aria-label="Next page"><span class="step-label">Next</span><span aria-hidden="true">›</span></button>
-  </footer>
-
+  <footer class="reader-controls" aria-label="Page controls"><button class="page-step" id="prev" type="button" aria-label="Previous page"><span aria-hidden="true">‹</span><span class="step-label">Previous</span></button><div class="page-control-main"><span class="page-location" id="where" aria-live="polite">Page 1</span><input id="slider" type="range" min="1" max="604" value="1" aria-label="Navigate pages"><form id="page-form"><label class="sr-only" for="pageno">Go to page</label><input class="pageno" id="pageno" type="number" min="1" max="604" value="1"><button type="submit">Go</button></form></div><button class="page-step" id="next" type="button" aria-label="Next page"><span class="step-label">Next</span><span aria-hidden="true">›</span></button></footer>
   <nav class="mobile-dock" aria-label="Reader shortcuts"><a href="../index.html"><span aria-hidden="true">⌂</span><small>Home</small></a><button type="button" id="dock-index"><span aria-hidden="true">☷</span><small>Index</small></button><button type="button" id="dock-prev"><span aria-hidden="true">‹</span><small>Previous</small></button><button type="button" id="dock-next"><span aria-hidden="true">›</span><small>Next</small></button><a id="dock-audio" href="../mushaf.html#p1"><span aria-hidden="true">♫</span><small>Audio</small></a></nav>
-
-  <script src="../data/quran-metadata/quran-data.js"></script>
-  <script src="./dist/quran-madina-html.js" data-cdn="./" data-layout="1441H" data-font-size="20"></script>
-  <script src="./reader-shell.js"></script>
+  <script src="../data/quran-metadata/quran-data.js"></script><script src="./dist/quran-madina-html.js" data-cdn="./" data-layout="1441H" data-font-size="20"></script><script src="./reader-shell.js"></script>
 </body>
 </html>
