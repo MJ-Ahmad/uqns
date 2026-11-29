@@ -1,5 +1,5 @@
 {
-  "name": "quran-meta",
+  "name": "universal-quran-navigation-system",
   "version": "7.0.0",
   "description": "Quran metadata for 8 riwayas: surahs, ayahs, juz, hizb, pages, rukus, manzils and sajdas, with conversion between riwaya numberings",
   "keywords": [
@@ -17,12 +17,12 @@
     "surah",
     "warsh"
   ],
-  "homepage": "https://quran-center.github.io/quran-meta/",
+  "homepage": "https://mj-ahmad.github.io/uqns/",
   "license": "MIT",
-  "author": "Huseyn Guliyev",
+  "author": "MJ Ahmad",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/quran-center/quran-meta.git"
+    "url": "git+https://github.com/mj-ahmad/uqns.git"
   },
   "files": [
     "dist/"
