@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Universal Quran Navigation System</title>
+
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./css/app.css">
+</head>
+
+<body>
+
+<header>
+
+    <h1 data-i18n="appTitle">
+        Universal Quran Navigation System
+    </h1>
+
+    <p>
+        Quran Metadata Explorer
+    </p>
+
+</header>
+
+<section class="toolbar">
+
+    <select id="languageSwitcher">
+        <option value="bn">বাংলা</option>
+        <option value="en">English</option>
+    </select>
+
+</section>
+
+<section class="grid">
+
+    <!-- Quick Search -->
+
+    <div class="card">
+
+        <h2 data-i18n="search">
+            অনুসন্ধান
+        </h2>
+
+        <input
+            id="quickSearch"
+            type="text"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="2:255 অথবা 36 অথবা 604"
+        >
+
+        <button onclick="quickSearch()"
+                data-i18n="searchButton">
+            অনুসন্ধান করুন
+        </button>
+
+    </div>
+
+    <!-- Surah -->
+
+    <div class="card">
+
+        <h2 data-i18n="surah">
+            সূরা
+        </h2>
+
+        <input
+            id="surahNo"
+            type="number"
+            min="1"
+            max="114"
+            placeholder="1 - 114"
+        >
+
+        <button onclick="loadSurah()">
+            Show Surah
+        </button>
+
+    </div>
+
+    <!-- Ayah -->
+
+    <div class="card">
+
+        <h2 data-i18n="ayah">
+            আয়াত
+        </h2>
+
+        <input
+            id="ayahId"
+            type="number"
+            placeholder="Global Ayah ID"
+        >
+
+        <button onclick="loadAyah()">
+            Show Ayah
+        </button>
+
+    </div>
+
+    <!-- Juz -->
+
+    <div class="card">
+
+        <h2 data-i18n="juz">
+            পারা
+        </h2>
+
+        <input
+            id="juzNo"
+            type="number"
+            min="1"
+            max="30"
+            placeholder="1 - 30"
+        >
+
+        <button onclick="loadJuz()">
+            Show Juz
+        </button>
+
+    </div>
+
+    <!-- Page -->
+
+    <div class="card">
+
+        <h2 data-i18n="page">
+            পৃষ্ঠা
+        </h2>
+
+        <input
+            id="pageNo"
+            type="number"
+            min="1"
+            max="604"
+            placeholder="1 - 604"
+        >
+
+        <button onclick="loadPage()">
+            Show Page
+        </button>
+
+    </div>
+
+    <!-- Ruku -->
+
+    <div class="card">
+
+        <h2 data-i18n="ruku">
+            রুকু
+        </h2>
+
+        <input
+            id="rukuNo"
+            type="number"
+            placeholder="Ruku Number"
+        >
+
+        <button onclick="loadRuku()">
+            Show Ruku
+        </button>
+
+    </div>
+
+    <!-- Rub -->
+
+    <div class="card">
+
+        <h2 data-i18n="rub">
+            রুব
+        </h2>
+
+        <input
+            id="rubNo"
+            type="number"
+            placeholder="Rub Number"
+        >
+
+        <button onclick="loadRub()">
+            Show Rub
+        </button>
+
+    </div>
+
+</section>
+
+<section class="actions">
+
+    <button onclick="showAllSurahs()"
+            data-i18n="showAllSurahs">
+        সব সূরা
+    </button>
+
+</section>
+
+<section id="output">
+
+    <div class="result-card">
+
+        <h2 data-i18n="dashboard">
+            ড্যাশবোর্ড
+        </h2>
+
+        <p>
+            Loading Quran Metadata...
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>
+        Universal Quran Navigation System
+    </p>
+
+    <p>
+        Powered by quran-meta
+    </p>
+
+</footer>
+
+<script type="module">
+
+import {
+    setLanguage,
+    updateTexts
+} from './js/i18n.js';
+
+document.addEventListener(
+    'DOMContentLoaded',
+    () => {
+
+        updateTexts();
+
+        const switcher =
+            document.getElementById(
+                'languageSwitcher'
+            );
+
+        switcher.addEventListener(
+            'change',
+            e => {
+
+                setLanguage(
+                    e.target.value
+                );
+
+            }
+        );
+
+    }
+);
+
+</script>
+
+<script type="module" src="./js/app.js"></script>
+
+</body>
+
+</html>
